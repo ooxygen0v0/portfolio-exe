@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { useTheme } from '../hooks/useTheme'
+import { useDispatch, useSelector } from 'react-redux'
+import { selectTheme, toggleTheme } from '../store/slices/themeSlice'
 
 function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme()
+  const theme = useSelector(selectTheme)
+  const dispatch = useDispatch()
   const { t } = useTranslation()
 
   const isDark = theme === 'dark'
@@ -14,7 +16,7 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={() => dispatch(toggleTheme())}
       aria-label={label}
       className="
         min-h-11 rounded-lg border border-slate-300

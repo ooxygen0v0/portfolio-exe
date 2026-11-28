@@ -14,6 +14,7 @@
   "projects": {
     "title": "Featured Projects",
     "intro": "Projects I built and technical analysis cases. Future plans are shown separately below.",
+    "resetFilters": "Reset filters",
     "searchLabel": "Search Projects",
     "searchPlaceholder": "Search by project or technology...",
     "count": "Showing {{visible}} of {{total}} projects",

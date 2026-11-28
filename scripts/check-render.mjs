@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
+import { Provider } from 'react-redux'
 import { MemoryRouter, Routes, Route } from 'react-router'
 import { createInstance } from 'i18next'
 import { I18nextProvider, initReactI18next } from 'react-i18next'
@@ -10,6 +11,7 @@ import { createServer } from 'vite'
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' })
 try {
+  const { createPortfolioStore } = await server.ssrLoadModule('/src/store/store.js')
   const { default: About } = await server.ssrLoadModule('/src/pages/About.jsx')
   const { default: Projects } = await server.ssrLoadModule('/src/pages/Projects.jsx')
   const { default: ProjectDetail } = await server.ssrLoadModule('/src/pages/ProjectDetail.jsx')
@@ -25,7 +27,8 @@ try {
       const routes = React.createElement(Routes, null,
         React.createElement(Route, { path: route, element: React.createElement(Component) }))
       const router = React.createElement(MemoryRouter, { initialEntries: [path] }, routes)
-      return renderToString(React.createElement(I18nextProvider, { i18n }, router))
+      const localized = React.createElement(I18nextProvider, { i18n }, router)
+      return renderToString(React.createElement(Provider, { store: createPortfolioStore() }, localized))
     }
     const about = render(About, '/about', '/about')
     for (const id of ['background', 'experience', 'learning', 'development', 'next-step']) {

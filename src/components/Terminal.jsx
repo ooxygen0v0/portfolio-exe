@@ -1,14 +1,17 @@
 import { useState, useRef, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { commandExecuted, selectTerminal } from '../store/slices/terminalSlice'
 import { runTerminalCommand } from '../utils/terminalEngine'
 
 function Terminal() {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || i18n.language
   const [input, setInput] = useState('')
-  const [history, setHistory] = useState([])
-  const [directory, setDirectory] = useState('home')
-  const nextId = useRef(0)
+  const { history, directory, commands } = useSelector(selectTerminal)
+  const dispatch = useDispatch()
+  const recallIndex = useRef(null)
+  const draft = useRef('')
   const historyRef = useRef(null)
 
   useEffect(() => {
@@ -22,16 +25,31 @@ function Terminal() {
     if (!command) return
 
     const response = runTerminalCommand(command, directory, t, language)
-    if (response.clear) {
-      setHistory([])
-    } else {
-      setHistory((previous) => [
-        ...previous,
-        { id: nextId.current++, command, directory },
-      ])
-    }
-    setDirectory(response.directory)
+    dispatch(commandExecuted({ command, directory: response.directory, clear: response.clear }))
+    recallIndex.current = null
     setInput('')
+  }
+
+  function handleInputChange(event) {
+    recallIndex.current = null
+    setInput(event.target.value)
+  }
+
+  function handleHistoryKey(event) {
+    if (event.nativeEvent.isComposing || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || commands.length === 0) return
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+    if (event.key === 'ArrowDown' && recallIndex.current === null) return
+
+    event.preventDefault()
+    if (recallIndex.current === null) draft.current = input
+
+    const current = recallIndex.current ?? commands.length
+    const next = event.key === 'ArrowUp'
+      ? Math.max(0, current - 1)
+      : current + 1
+    recallIndex.current = next === commands.length ? null : next
+    setInput(recallIndex.current === null ? draft.current : commands[next])
   }
 
   function getPrompt(path) {
@@ -82,7 +100,8 @@ function Terminal() {
             id="terminal-input"
             type="text"
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={handleInputChange}
+            onKeyDown={handleHistoryKey}
             autoComplete="off"
             spellCheck={false}
             aria-label={t('terminal.inputLabel')}
