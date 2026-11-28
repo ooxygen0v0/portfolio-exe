@@ -1,5 +1,6 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useDispatch, useSelector } from 'react-redux'
+import { resetFilters, selectProjectFilters, setCategory, setSearch } from '../store/slices/projectSlice'
 import { projects, projectCategories } from '../data/projects'
 import { getLocalized } from '../utils/getLocalized'
 import ProjectCard from '../components/ProjectCard'
@@ -10,8 +11,8 @@ import FutureProjects from '../components/FutureProjects'
 function Projects() {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || i18n.language
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('all')
+  const { search, category } = useSelector(selectProjectFilters)
+  const dispatch = useDispatch()
 
   const filteredProjects = projects.filter((project) => {
     const matchesCategory = category === 'all' || project.category === category
@@ -46,7 +47,7 @@ function Projects() {
           id="project-search"
           type="search"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(event) => dispatch(setSearch(event.target.value))}
           placeholder={t('projects.searchPlaceholder')}
           className="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-4 py-3 sm:px-5 sm:py-4 text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-cyan-400"
         />
@@ -58,7 +59,7 @@ function Projects() {
             key={item.id}
             type="button"
             aria-pressed={category === item.id}
-            onClick={() => setCategory(item.id)}
+            onClick={() => dispatch(setCategory(item.id))}
             className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors sm:px-5 ${
               category === item.id
                 ? 'bg-cyan-400 text-slate-950'
@@ -68,6 +69,15 @@ function Projects() {
             {t(`projects.categories.${item.id}`)}
           </button>
         ))}
+        {(search !== '' || category !== 'all') && (
+          <button
+            type="button"
+            onClick={() => dispatch(resetFilters())}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:text-sky-700 sm:px-5 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400 dark:hover:text-white"
+          >
+            {t('projects.resetFilters')}
+          </button>
+        )}
       </div>
 
       <section aria-labelledby="featured-projects-title" className="mt-9 grid min-w-0 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">

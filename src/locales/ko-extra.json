@@ -14,6 +14,7 @@
   "projects": {
     "title": "프로젝트",
     "intro": "직접 구현한 프로젝트와 기술 분석·실험 사례를 소개합니다. 앞으로의 계획은 별도 섹션에서 구분합니다.",
+    "resetFilters": "필터 초기화",
     "searchLabel": "프로젝트 검색",
     "searchPlaceholder": "프로젝트 이름이나 기술을 검색하세요...",
     "count": "전체 {{total}}개 중 {{visible}}개 표시",

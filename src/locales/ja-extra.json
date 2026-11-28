@@ -14,6 +14,7 @@
   "projects": {
     "title": "プロジェクト",
     "intro": "実装したプロジェクトと技術分析・実験を紹介します。今後の計画は別のセクションに分けています。",
+    "resetFilters": "絞り込みをリセット",
     "searchLabel": "プロジェクト検索",
     "searchPlaceholder": "プロジェクト名や技術を検索...",
     "count": "全{{total}}件中{{visible}}件を表示",
