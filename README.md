@@ -1,6 +1,6 @@
 # Portfolio.exe
 
-컴퓨터공학 학습 과정과 개발 경험을 소개하는 **React 기반 다국어 개발자 포트폴리오**입니다. 웹 페이지와 상호작용하는 모의 Linux 터미널을 결합했습니다.
+컴퓨터공학 학습 과정과 개발 경험을 소개하는 **React 기반 다국어 개발자 포트폴리오**입니다. 2026학년도 2학기 고급웹프로그래밍 기말 프로젝트로 제작했으며, 웹 페이지에 접근하는 방식과 함께 모의 Linux 터미널로 콘텐츠를 탐색할 수 있습니다.
 
 ## 주요 기능
 
@@ -20,6 +20,7 @@
 - JavaScript (JSX)
 - Tailwind CSS v4
 - React Router
+- Redux Toolkit / React Redux
 - Motion for React
 - i18next / react-i18next
 - GitHub REST API
@@ -28,21 +29,21 @@
 
 | 프로젝트 | 요약 |
 | --- | --- |
-| miniOS | 운영체제 스케줄링·동기화 구현 및 테스트 |
+| miniOS | C 기반 운영체제 수업 실습. 스케줄링·동기화 및 메모리 프레임 관리와 VM 로딩 |
 | Portfolio.exe | React 기반 3개 언어 포트폴리오 구현 및 GitHub Pages 배포 |
-| Linux Kernel Analysis | Linux 커널 소스 분석과 스케줄링 정책·nice 값 실험 (기술 분석 사례) |
+| Linux Kernel Analysis | Linux 커널의 프로세스, 스케줄링, 동기화, 메모리 관리 소스 분석과 시스템 실험 |
+| NodeBird | Node.js 교재 기반 SNS, SQLite 전환, REST API, 테스트, 실시간 채팅 실습 |
 
-Campus Scheduler와 Nodebird는 대표 목록에서 제외하고 `src/data/projects.js`의 `archivedProjects`에 보존합니다.
-Projects 하단의 향후 계획은 대표 작업과 별도로 표시하며 상태는 수동으로 관리합니다.
+Campus Scheduler는 `src/data/projects.js`의 `archivedProjects`에 보관합니다. Projects 하단에는 HexaVerse, Python Data Analysis Project, IT Internship in Japan을 향후 계획으로 표시합니다.
 
 > 위 항목들은 포트폴리오에서 **소개하는 프로젝트**입니다. 소스코드가 모두 이 저장소에 포함되는 것은 아닙니다.
 
 ## 로컬 실행
 
-요구 환경: Node.js 및 npm
+로컬 검증 환경은 Node.js 24와 npm 11입니다.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -53,6 +54,7 @@ npm run dev
 ```bash
 npm run lint
 npm run build
+npm run preview
 ```
 
 Windows PowerShell에서 npm 실행 정책 문제가 있는 경우 `npm` 대신 `npm.cmd`를 사용해도 됩니다.
@@ -64,7 +66,7 @@ Windows PowerShell에서 npm 실행 정책 문제가 있는 경우 `npm` 대신 
 - `src/data/projects.js`: 프로젝트 콘텐츠와 언어별 설명
 - `src/data/skills.js`: 기술 스택 콘텐츠와 언어별 설명
 - `src/data/profile.js`: 소개, 학습·활동·자격증 콘텐츠
-- `src/data/futureProjects.js`: 향후 프로젝트·대회 탐색 계획과 상태
+- `src/data/futureProjects.js`: 향후 프로젝트, 학습 및 진로 계획
 
 콘텐츠 검사:
 
@@ -72,33 +74,22 @@ Windows PowerShell에서 npm 실행 정책 문제가 있는 경우 `npm` 대신 
 node scripts/check-content.mjs
 node scripts/step18-check.mjs
 node scripts/check-render.mjs
+node --test --test-isolation=none scripts/check-redux.mjs
+node scripts/check-contrast.mjs
 ```
 
 **주의:** 이 저장소는 브라우저에서 실행하는 프런트엔드 프로젝트입니다. `src`에 작성한 값은 사용자에게 노출될 수 있으므로 비밀번호, 비밀 토큰, 개인 API 키를 저장하지 마세요. GitHub 공개 API 조회에 별도 개인 토큰을 넣지 않습니다.
 
+## 구조와 배포
+
+- `src/pages/` 및 `src/components/`에 페이지와 재사용 UI를 둡니다.
+- `src/store/`는 테마, 터미널 기록, 프로젝트 필터 상태를 관리합니다.
+- `src/locales/`와 `src/data/`에서 세 언어의 UI 문구와 포트폴리오 콘텐츠를 관리합니다.
+- `src/hooks/useGithub.js`와 `src/utils/githubApi.js`가 공개 API 조회를 담당합니다.
+- `.github/workflows/deploy.yml`은 `main`에 변경이 반영되면 빌드 산출물인 `dist/`를 GitHub Pages에 배포합니다. 로컬 프로덕션 미리보기와 배포는 `/portfolio-exe/` 경로와 해시 라우팅을 사용합니다.
+
+[GitHub 저장소](https://github.com/ooxygen0v0/portfolio-exe) · [GitHub Pages](https://ooxygen0v0.github.io/portfolio-exe/)
+
 ## 개발 현황
 
-**Portfolio.exe — Midterm Development Checkpoint (2026.11.17)**
-
-React 기반 포트폴리오의 주요 기능과 페이지 구현을 완료하고 GitHub Pages에 배포했습니다.
-
-현재 구현된 기능:
-- 다국어 지원 및 테마 전환
-- 인터랙티브 터미널
-- 프로젝트 검색·필터 및 상세 페이지
-- 자기소개, IT 실무 경력, 학습 과정
-- 향후 프로젝트 및 공모전 계획
-- 반응형 레이아웃
-
-현재 개발 상태는 중간 점검 단계이며, 최종 제출 전까지 UI/UX, 프로젝트 콘텐츠, 성능 및 접근성을 지속적으로 개선할 예정입니다.
-
-## 향후 개선 계획
-
-- 모바일/데스크톱 브라우저 전반의 회귀 테스트
-- 페이지 단위 코드 분할 및 성능 개선
-- 프로젝트별 실제 실행 화면과 기술적 회고 보강
-- 접근성 점검과 배포
-
----
-
-본 프로젝트는 컴퓨터공학 학습 및 포트폴리오 제작을 목적으로 개발 중입니다.
+주요 기능을 구현하고 최종 제출을 위한 다국어 콘텐츠, 대표 프로젝트 4개와 카드 정렬을 반영했습니다. 위 검증 명령으로 같은 상태를 로컬에서 확인할 수 있습니다.

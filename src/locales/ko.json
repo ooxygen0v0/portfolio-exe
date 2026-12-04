@@ -11,7 +11,7 @@
     "dark": "다크 모드"
   },
   "home": {
-    "greeting": "안녕하세요!",
+    "greeting": "Hello World!",
     "line1": "배우고.",
     "line2": "구현하고.",
     "line3": "성장합니다.",

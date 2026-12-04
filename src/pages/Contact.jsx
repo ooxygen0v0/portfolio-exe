@@ -36,15 +36,12 @@ function Contact() {
             <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
               {t('contact.githubTitle')}
             </h2>
-            <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">
-              {t('contact.githubDescription')}
-            </p>
-            <p className="mt-5 wrap-break-word font-mono text-sm text-slate-700 dark:text-slate-300">
+            <p className="mt-4 wrap-break-word font-mono text-sm text-slate-700 dark:text-slate-300">
               {username ? `@${username}` : t('contact.githubNotSet')}
             </p>
 
             {githubUrl && (
-              <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap">
+              <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
                 <a
                   href={githubUrl}
                   target="_blank"
@@ -67,13 +64,10 @@ function Contact() {
               <h2 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
                 {t('contact.emailTitle')}
               </h2>
-              <p className="mt-4 leading-7 text-slate-600 dark:text-slate-400">
-                {t('contact.emailDescription')}
-              </p>
-              <p className="mt-5 wrap-break-word font-mono text-sm text-slate-700 dark:text-slate-300">
+              <p className="mt-4 wrap-break-word font-mono text-sm text-slate-700 dark:text-slate-300">
                 {email}
               </p>
-              <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:flex-wrap">
+              <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap">
                 <a
                   href={`mailto:${email}`}
                   className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-cyan-300 sm:w-auto"

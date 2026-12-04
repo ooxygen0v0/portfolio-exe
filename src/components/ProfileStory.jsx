@@ -131,7 +131,7 @@ function ProfileStory() {
           <h2 id="language-experience-title" className="text-2xl font-semibold">{copy.language}</h2>
           {languageExperiences.map(item => {
             const entry = getLocalized(item, language)
-            return <article key={item.id} className="mt-6"><p className="font-mono text-sm text-sky-700 dark:text-cyan-400">{item.period}</p><h3 className="mt-3 text-lg font-medium">{entry.title}</h3><p className="mt-4 text-base leading-8 text-slate-700 dark:text-slate-300">{entry.description}</p></article>
+            return <article key={item.id} className="mt-6"><p className="font-mono text-sm text-sky-700 dark:text-cyan-400">{entry.period || item.period}</p><h3 className="mt-3 text-lg font-medium">{entry.title}</h3><p className="mt-4 text-base leading-8 text-slate-700 dark:text-slate-300">{entry.description}</p></article>
           })}
         </section>
       </div>

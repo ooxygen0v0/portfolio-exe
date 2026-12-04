@@ -11,7 +11,7 @@
     "dark": "ダークモード"
   },
   "home": {
-    "greeting": "こんにちは！",
+    "greeting": "Hello World!",
     "line1": "学び、",
     "line2": "実装し、",
     "line3": "成長する。",
