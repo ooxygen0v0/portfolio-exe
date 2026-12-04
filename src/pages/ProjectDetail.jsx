@@ -4,6 +4,7 @@ import { projects } from '../data/projects'
 import { getLocalized } from '../utils/getLocalized'
 import Reveal from '../components/Reveal'
 import TestResults from '../components/TestResults'
+import ProjectIllustration from '../components/ProjectIllustration'
 
 // 실제 자료가 있을 때만 표시합니다. 언어별 media에 src·alt·caption을 지정합니다.
 function ProjectMedia({ items = [] }) {
@@ -34,6 +35,7 @@ function ProjectDetail() {
         <p className="mt-4 font-mono text-lg text-sky-700 [overflow-wrap:anywhere] dark:text-cyan-400">{project.title}</p>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{content.workType}</p>
         <p className="mt-6 max-w-[68ch] text-base leading-[1.8] text-slate-700 dark:text-slate-300 sm:text-lg">{content.description}</p>
+        <ProjectIllustration src={project.illustrationSrc} copy={content.illustration} />
       </Reveal>
 
       <div className="mt-12 space-y-12 sm:space-y-16">

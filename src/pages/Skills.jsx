@@ -6,8 +6,6 @@ import SkillCard from '../components/SkillCard'
 import Reveal from '../components/Reveal'
 import { projects, archivedProjects } from '../data/projects'
 
-const skillProjects = { C: 'minios', Linux: 'linux-kernel-analysis', JavaScript: 'portfolio-exe', 'HTML & CSS': 'portfolio-exe', React: 'portfolio-exe', 'Tailwind CSS': 'portfolio-exe' }
-
 function Skills() {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage || i18n.language
@@ -45,18 +43,24 @@ function Skills() {
         ))}
       </div>
 
-      <section className="mt-9 grid min-w-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredSkills.map((skill, index) => (
-          <Reveal key={skill.id} delay={Math.min(index * 0.06, 0.24)} className="h-full">
-            <SkillCard
-              name={skill.name}
-              description={getLocalized(skill, language).description}
-              category={t(`skills.categories.${skill.category}`)}
-              project={projects.find(item => item.id === skillProjects[skill.name])}
-              usage={skill.name === 'Java' ? archivedProjects.find(item => item.id === 'campus-scheduler')?.title : ['Node.js', 'Express', 'SQLite'].includes(skill.name) ? archivedProjects.find(item => item.id === 'nodebird')?.title : undefined}
-            />
-          </Reveal>
-        ))}
+      <section className="mt-9 grid min-w-0 gap-4 sm:gap-6 sm:grid-cols-2 lg:auto-rows-fr lg:grid-cols-3">
+        {filteredSkills.map((skill, index) => {
+          const { description, usage } = getLocalized(skill, language)
+          const project = projects.find(item => item.id === skill.projectId)
+          const archivedProject = archivedProjects.find(item => item.id === skill.projectId)
+
+          return (
+            <Reveal key={skill.id} delay={Math.min(index * 0.06, 0.24)} className="h-full min-w-0">
+              <SkillCard
+                name={skill.name}
+                description={description}
+                category={t(`skills.categories.${skill.category}`)}
+                project={project}
+                usage={usage ?? archivedProject?.title}
+              />
+            </Reveal>
+          )
+        })}
       </section>
 
       <p className="mt-8 font-mono text-sm text-slate-500">

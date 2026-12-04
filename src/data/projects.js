@@ -26,24 +26,26 @@ export const projects = [
     "githubUrl": null,
     "translations": {
       "ko": {
-        "summary": "여러 작업에 CPU 실행 순서를 배분하고, 공유 자원에 대한 접근을 조정하는 운영체제의 동작을 코드로 구현했습니다.",
-        "description": "운영체제의 내부 동작을 이해하기 위해 스케줄링과 동기화 기능을 구현한 학습 프로젝트입니다.",
+        "summary": "프로세스 스케줄링과 동기화를 구현하고, 메모리 프레임 할당과 VM 로딩을 실습했습니다.",
+        "description": "C로 운영체제의 스케줄링, 동기화와 메모리 관리 흐름을 구현하며 내부 동작을 학습한 수업 프로젝트입니다.",
         "highlights": [
-          "Round-Robin 스케줄러 및 READY 큐 구현",
-          "FCFS와 RR 스케줄링 방식 비교",
-          "세마포어와 뮤텍스를 활용한 동기화",
-          "테스트를 통한 기능 검증"
+          "프로세스 상태와 프로세스 테이블 관리",
+          "Round-Robin 스케줄러와 Ready Queue 구현",
+          "FCFS와 Round-Robin 스케줄링 비교",
+          "Semaphore와 Mutex를 이용한 동기화 및 공유 자원 관리",
+          "First-Fit 기반 메모리 프레임 할당 및 반환",
+          "VM 로딩 및 실행 단계 실습"
         ],
         "caseStudy": [
           {
             "title": "문제와 목표",
-            "body": "운영체제 수업에서 배운 프로세스 스케줄링과 동기화를 실제 C 코드로 구현하고, 동작을 테스트로 확인하는 것을 목표로 했습니다.",
+            "body": "운영체제 수업에서 배운 프로세스 상태 관리, 스케줄링, 동기화와 메모리 관리를 C 코드로 실습했습니다.",
             "id": "goal",
             "media": []
           },
           {
             "title": "구현 및 분석 과정",
-            "body": "FIFO READY 큐를 기반으로 Round-Robin 스케줄러를 구현하고, time slice와 종료된 PID·중복 등록을 처리했습니다. 세마포어와 뮤텍스의 대기·소유자 관리 및 BLOCKED→READY 전환도 구현했습니다.",
+            "body": "FIFO Ready Queue로 Round-Robin 스케줄러를 구현하고 프로세스 테이블에서 상태를 관리했습니다. 세마포어와 뮤텍스로 공유 자원 접근을 조정했습니다. 메모리 실습에서는 First-Fit으로 프레임을 할당·반환하고, VM을 로딩해 실행하는 단계까지 다뤘습니다.",
             "id": "process",
             "media": []
           },
@@ -55,34 +57,36 @@ export const projects = [
           },
           {
             "title": "배운 점",
-            "body": "스케줄링 정책만 구현하는 것보다 프로세스 상태와 큐의 일관성을 지키는 일이 중요하다는 점을 배웠습니다.",
+            "body": "스케줄링 정책뿐 아니라 프로세스 상태와 큐의 일관성, 메모리 프레임의 할당과 반환 흐름을 함께 추적하는 법을 배웠습니다.",
             "id": "learning",
             "media": []
           }
         ],
-        "workType": "구현 프로젝트",
-        "cardTitle": "운영체제의 작업 실행과 동기화 구현",
+        "workType": "교육용 운영체제 구현 실습",
+        "cardTitle": "운영체제의 스케줄링, 동기화와 메모리 관리 실습",
         "verificationContext": "스케줄러의 작업 선택과 프로세스 상태 관리, 공유 자원을 다루는 동기화 기능을 과제 테스트로 확인했습니다. 아래 수치는 각 과제에서 통과한 테스트 수 / 전체 테스트 수입니다. 실행 속도나 성능 향상률을 뜻하지 않습니다."
       },
       "en": {
-        "summary": "Implemented how an operating system allocates CPU time among tasks and coordinates access to shared resources.",
-        "description": "A learning project implementing scheduling and synchronization mechanisms to better understand operating system internals.",
+        "summary": "Implemented process scheduling and synchronization, and practiced memory frame allocation and VM loading.",
+        "description": "A C-based coursework project exploring operating system internals through scheduling, synchronization, and memory management.",
         "highlights": [
-          "Implemented a Round-Robin scheduler and READY queue",
-          "Compared FCFS and RR scheduling",
-          "Implemented semaphore and mutex synchronization",
-          "Verified functionality through tests"
+          "Process states and process table management",
+          "Round-Robin scheduler and ready queue",
+          "Comparison of FCFS and Round-Robin scheduling",
+          "Semaphore and mutex synchronization and shared resource management",
+          "First-Fit memory frame allocation and release",
+          "VM loading and execution exercises"
         ],
         "caseStudy": [
           {
             "title": "Problem and goal",
-            "body": "Implement the scheduling and synchronization concepts learned in operating systems using C, and verify their behavior with tests.",
+            "body": "Practice process state tracking, scheduling, synchronization, and memory management from the operating systems course using C.",
             "id": "goal",
             "media": []
           },
           {
             "title": "Implementation and analysis",
-            "body": "Built a Round-Robin scheduler with a FIFO ready queue, time slices, and handling of terminated and duplicate PIDs. Also implemented semaphore and mutex wait queues, ownership tracking, and BLOCKED-to-READY transitions.",
+            "body": "I implemented a Round-Robin scheduler using a FIFO ready queue and tracked process states in the process table. I used semaphores and mutexes to coordinate shared resources. The memory labs covered First-Fit frame allocation, frame release, and the steps for loading and running a VM.",
             "id": "process",
             "media": []
           },
@@ -94,34 +98,36 @@ export const projects = [
           },
           {
             "title": "What I learned",
-            "body": "Keeping process states and queue contents consistent is just as important as implementing the scheduling policy itself.",
+            "body": "I learned to trace scheduling policy alongside process and queue consistency, as well as the flow of frame allocation and release.",
             "id": "learning",
             "media": []
           }
         ],
-        "workType": "Implementation project",
-        "cardTitle": "Building task scheduling and synchronization",
+        "workType": "Educational operating system exercise",
+        "cardTitle": "Practicing OS scheduling, synchronization, and memory management",
         "verificationContext": "Assignment tests checked scheduling, process-state management and synchronization for shared resources. Each value below is the number of tests passed / total tests in that assignment. These are functional checks, not execution-speed or performance-improvement measurements."
       },
       "ja": {
-        "summary": "複数の処理にCPUの実行順序を割り当て、共有資源へのアクセスを調整するOSの動作を実装しました。",
-        "description": "オペレーティングシステムの内部動作を理解するために、スケジューリングと同期機構を実装した学習プロジェクトです。",
+        "summary": "プロセスのスケジューリングと同期を実装し、メモリフレームの割り当てやVMの読み込みを実習しました。",
+        "description": "C言語でスケジューリング、同期、メモリ管理の流れを実装し、OSの内部動作を学んだ授業プロジェクトです。",
         "highlights": [
-          "Round-RobinスケジューラとREADYキューを実装",
-          "FCFSとRRスケジューリング方式を比較",
-          "セマフォとミューテックスによる同期処理を実装",
-          "テストによる機能検証"
+          "プロセス状態とプロセステーブルの管理",
+          "Round-RobinスケジューラとReady Queueの実装",
+          "FCFSとRound-Robinの比較",
+          "セマフォとミューテックスによる同期と共有資源の管理",
+          "First-Fit方式によるメモリフレームの割り当てと解放",
+          "VMの読み込みと実行の実習"
         ],
         "caseStudy": [
           {
             "title": "課題と目標",
-            "body": "OSの授業で学んだスケジューリングと同期処理をC言語で実装し、テストで動作を検証することを目指しました。",
+            "body": "OSの授業で学んだプロセスの状態管理、スケジューリング、同期、メモリ管理をC言語で実習しました。",
             "id": "goal",
             "media": []
           },
           {
             "title": "実装・分析の過程",
-            "body": "FIFOのREADYキューを用いたRound-Robinスケジューラ、タイムスライス、終了済み・重複PIDの処理を実装。セマフォとミューテックスの待機・所有者管理、BLOCKED→READY遷移も実装しました。",
+            "body": "FIFOのReady Queueを使ってRound-Robinスケジューラを実装し、プロセステーブルで状態を管理しました。セマフォとミューテックスで共有資源へのアクセスを調整しました。メモリ実習ではFirst-Fit方式でフレームを割り当てて解放し、VMを読み込んで実行するまでの流れを扱いました。",
             "id": "process",
             "media": []
           },
@@ -133,13 +139,13 @@ export const projects = [
           },
           {
             "title": "学んだこと",
-            "body": "スケジューリング方式だけでなく、プロセス状態とキューの整合性を維持する重要性を学びました。",
+            "body": "スケジューリング方針に加え、プロセス状態とキューの整合性、メモリフレームの割り当てと解放の流れを追う方法を学びました。",
             "id": "learning",
             "media": []
           }
         ],
-        "workType": "実装プロジェクト",
-        "cardTitle": "OSの実行順序と同期処理を実装",
+        "workType": "教育用OSの実装実習",
+        "cardTitle": "OSのスケジューリング、同期、メモリ管理の実習",
         "verificationContext": "課題テストでスケジューリング、プロセス状態管理、共有資源の同期機能を確認しました。以下は各課題の合格テスト数／全テスト数です。実行速度や性能向上率を示す数値ではありません。"
       }
     },
@@ -155,6 +161,9 @@ export const projects = [
     "technologies": [
       "React",
       "Vite",
+      "Redux Toolkit",
+      "React Router",
+      "Motion",
       "Tailwind CSS",
       "i18next",
       "GitHub REST API"
@@ -165,12 +174,14 @@ export const projects = [
       "ko": {
         "workType": "구현·배포 프로젝트",
         "summary": "방문자가 학습 경험과 프로젝트를 쉽게 탐색하도록, 세 언어와 검색·필터를 갖춘 웹사이트를 만들었습니다.",
-        "description": "React와 Vite로 제작하고 GitHub Pages에 배포한 개인 포트폴리오입니다. 학습 경험을 콘텐츠로 구성하고, 컴포넌트와 상태 관리로 탐색 기능을 구현했습니다.",
+        "description": "React와 Vite로 제작한 고급웹프로그래밍 기말 프로젝트이자 개인 포트폴리오입니다. 학습 경험을 데이터로 정리하고 탐색 기능을 구현해 GitHub Pages에 배포했습니다.",
         "highlights": [
+          "React 컴포넌트와 Redux Toolkit 상태 관리",
           "한국어·영어·일본어 및 라이트·다크 모드",
           "명령 처리 로직을 분리한 인터랙티브 터미널",
           "GitHub REST API 연동과 조회 상태 처리",
           "반응형 UI, 프로젝트 검색·필터와 상세 페이지",
+          "데이터 기반 콘텐츠 렌더링과 스크롤 등장 애니메이션",
           "Git/GitHub 버전 관리와 GitHub Pages 배포"
         ],
         "caseStudy": [
@@ -204,12 +215,14 @@ export const projects = [
       "en": {
         "workType": "Built and deployed project",
         "summary": "Built a website with three languages, search and filters to help visitors explore my learning and projects.",
-        "description": "A personal portfolio built with React and Vite and deployed on GitHub Pages. I organized learning experiences as content and used components and state to implement navigation and discovery.",
+        "description": "A personal portfolio and Advanced Web Programming final project built with React and Vite. I organized learning experiences as data, implemented navigation and discovery, and deployed it to GitHub Pages.",
         "highlights": [
+          "React components and Redux Toolkit state management",
           "Korean, English, and Japanese; light and dark themes",
           "Interactive terminal with a separate command engine",
           "GitHub REST API integration and request states",
           "Responsive UI, project search, filters, and detail pages",
+          "Data-driven content rendering and scroll reveals",
           "Git/GitHub version control and GitHub Pages deployment"
         ],
         "caseStudy": [
@@ -243,12 +256,14 @@ export const projects = [
       "ja": {
         "workType": "実装・公開プロジェクト",
         "summary": "訪問者が学習経験やプロジェクトを探せるよう、3言語と検索・フィルターを備えたサイトを制作しました。",
-        "description": "ReactとViteで制作しGitHub Pagesに公開した個人ポートフォリオです。学習経験をコンテンツに整理し、コンポーネントと状態管理で閲覧機能を実装しました。",
+        "description": "ReactとViteで制作した、上級Webプログラミングの期末課題を兼ねる個人ポートフォリオです。学習経験をデータとして整理し、閲覧機能を実装してGitHub Pagesに公開しました。",
         "highlights": [
+          "ReactコンポーネントとRedux Toolkitによる状態管理",
           "韓国語・英語・日本語とライト・ダークモード",
           "コマンド処理を分離した対話型ターミナル",
           "GitHub REST API連携と取得状態の処理",
           "レスポンシブUI、検索・フィルターと詳細ページ",
+          "データに基づくコンテンツ表示とスクロール時の表示アニメーション",
           "Git/GitHubでの変更管理とGitHub Pages公開"
         ],
         "caseStudy": [
@@ -297,12 +312,15 @@ export const projects = [
     "translations": {
       "ko": {
         "workType": "기술 분석·실험",
-        "summary": "실제 커널 소스를 읽고 스케줄링 정책과 nice 값을 실험하며, 실행 순서가 정해지는 과정을 살펴보았습니다.",
-        "description": "직접 개발한 소프트웨어가 아닌 커널 소스 분석·실험 사례입니다. 학습용 miniOS 구현과 구분하여 실제 Linux의 스케줄링·프로세스·동기화 코드를 조사했습니다.",
+        "summary": "Linux 커널 소스에서 프로세스의 실행 순서와 가상 메모리 관리 흐름을 조사했습니다.",
+        "description": "프로세스, 동기화, 메모리 관리에 관한 Linux 커널 소스를 읽고 Linux 명령어와 실험으로 시스템 상태를 관찰한 학습 프로젝트입니다.",
         "highlights": [
-          "스케줄링 흐름과 관련 자료구조 분석",
-          "프로세스 및 동기화 관련 코드 조사",
-          "스케줄링 정책과 nice 값 관련 실험"
+          "프로세스 생성·종료 및 스케줄링 흐름 분석",
+          "Mutex와 Semaphore의 동기화 코드 조사",
+          "가상 메모리 영역과 mmap 매핑 분석",
+          "Buddy System 페이지 할당과 SLUB 할당자 조사",
+          "kswapd와 메모리 회수 흐름 조사",
+          "스케줄링 정책과 nice 값 실험 및 Linux 명령어로 상태 확인"
         ],
         "caseStudy": [
           {
@@ -313,13 +331,13 @@ export const projects = [
           },
           {
             "title": "구현 및 분석 과정",
-            "body": "스케줄링 흐름과 자료구조를 분석하고 프로세스·동기화 관련 코드를 조사했습니다. 스케줄링 정책과 nice 값에 관한 실험을 진행했습니다.",
+            "body": "프로세스 생성·종료와 스케줄링 흐름, 뮤텍스·세마포어 동기화 코드를 조사했습니다. 메모리 관리에서는 가상 메모리 영역과 mmap 매핑, Buddy System 기반 페이지 할당, SLUB 할당자, kswapd의 메모리 회수 흐름을 분석했습니다.",
             "id": "process",
             "media": []
           },
           {
             "title": "결과와 검증",
-            "body": "실험 결과를 바탕으로 시스템 동작을 관찰했습니다. 성능 개선을 구현한 프로젝트로 제시하지 않으며, 별도의 정량적 성능 수치는 기재하지 않았습니다.",
+            "body": "스케줄링 정책과 nice 값을 실험하고 Linux 명령어로 시스템 상태를 확인했습니다.",
             "id": "verification",
             "media": []
           },
@@ -330,16 +348,19 @@ export const projects = [
             "media": []
           }
         ],
-        "cardTitle": "Linux가 작업을 실행하는 방식 탐구"
+        "cardTitle": "Linux 커널의 프로세스와 메모리 관리 탐구"
       },
       "en": {
         "workType": "Technical analysis and experiments",
-        "summary": "Read kernel source and experimented with scheduling policies and nice values to investigate how execution order is determined.",
-        "description": "A kernel source study and experiment case, not software I developed. Distinct from my miniOS implementation, this work investigates scheduling, process, and synchronization code in Linux.",
+        "summary": "Studied process execution order and virtual memory management in the Linux kernel source.",
+        "description": "A learning project that examines Linux kernel source for process, synchronization, and memory management behavior and observes system state through Linux commands and experiments.",
         "highlights": [
-          "Analysis of scheduling flow and related data structures",
-          "Investigation of process and synchronization code",
-          "Experiments with scheduling policies and nice values"
+          "Process creation, termination, and scheduling flow",
+          "Mutex and semaphore synchronization code",
+          "Virtual memory areas and mmap mappings",
+          "Buddy system page allocation and the SLUB allocator",
+          "kswapd and memory reclaim",
+          "Scheduling policy and nice experiments with Linux commands to inspect system state"
         ],
         "caseStudy": [
           {
@@ -350,13 +371,13 @@ export const projects = [
           },
           {
             "title": "Implementation and analysis",
-            "body": "Analyzed scheduling flow and data structures, investigated process and synchronization code, and conducted experiments involving scheduling policies and nice values.",
+            "body": "I traced process creation, termination, and scheduling, and examined mutex and semaphore code. The memory study covered virtual memory areas and mmap mappings, page allocation with the buddy system, the SLUB allocator, and memory reclaim through kswapd.",
             "id": "process",
             "media": []
           },
           {
             "title": "Results and verification",
-            "body": "Observed system behavior through experiment results. This is not presented as a performance optimization implementation, and no quantitative improvement is claimed.",
+            "body": "I experimented with scheduling policies and nice values and used Linux commands to inspect system state.",
             "id": "verification",
             "media": []
           },
@@ -367,16 +388,19 @@ export const projects = [
             "media": []
           }
         ],
-        "cardTitle": "Exploring how Linux schedules work"
+        "cardTitle": "Exploring Linux process and memory management"
       },
       "ja": {
         "workType": "技術分析・実験",
-        "summary": "実際のカーネルソースを読み、方針やnice値の実験を通じて実行順序が決まる過程を調べました。",
-        "description": "自作ソフトウェアではなく、カーネルソースの分析・実験事例です。miniOS実装と区別し、実際のLinuxのスケジューリング・プロセス・同期コードを調査しました。",
+        "summary": "Linuxカーネルのソースを読み、プロセスの実行順序と仮想メモリ管理の流れを調べました。",
+        "description": "プロセス、同期、メモリ管理に関するLinuxカーネルのソースを読み、Linuxコマンドと実験でシステムの状態を観察した学習プロジェクトです。",
         "highlights": [
-          "スケジューリングの流れと関連データ構造の分析",
-          "プロセス・同期関連コードの調査",
-          "スケジューリング方針とnice値の実験"
+          "プロセスの生成・終了とスケジューリングの流れ",
+          "ミューテックスとセマフォによる同期コード",
+          "仮想メモリ領域とmmapによるマッピング",
+          "Buddy Systemによるページ割り当てとSLUBアロケータ",
+          "kswapdとメモリ回収の流れ",
+          "スケジューリング方針とnice値の実験、Linuxコマンドによる状態確認"
         ],
         "caseStudy": [
           {
@@ -387,13 +411,13 @@ export const projects = [
           },
           {
             "title": "実装・分析の過程",
-            "body": "スケジューリングと関連構造を分析し、プロセス・同期コードを調査。方針やnice値の実験を行いました。",
+            "body": "プロセスの生成・終了とスケジューリングの流れ、ミューテックスとセマフォによる同期コードを調べました。メモリ管理では、仮想メモリ領域とmmapによるマッピング、Buddy Systemによるページ割り当て、SLUBアロケータ、kswapdによるメモリ回収の流れを分析しました。",
             "id": "process",
             "media": []
           },
           {
             "title": "結果と検証",
-            "body": "実験結果を通じてシステム動作を観察しました。性能改善の実装としては扱わず、定量的な改善値も記載していません。",
+            "body": "スケジューリング方針とnice値を使った実験を行い、Linuxコマンドでシステムの状態を確認しました。",
             "id": "verification",
             "media": []
           },
@@ -404,9 +428,154 @@ export const projects = [
             "media": []
           }
         ],
-        "cardTitle": "Linuxが処理を実行する仕組みを探究"
+        "cardTitle": "Linuxのプロセスとメモリ管理を探究"
       }
     }
+  },
+  {
+    "id": "nodebird",
+    "title": "NodeBird",
+    "illustrationSrc": "images/projects/nodebird-chat.svg",
+    "category": "web",
+    "technologies": [
+      "Node.js",
+      "Express",
+      "Sequelize",
+      "SQLite",
+      "JWT",
+      "Jest",
+      "Socket.IO"
+    ],
+    "githubUrl": null,
+    "translations": {
+      "ko": {
+        "summary": "Express와 Sequelize로 SNS를 만들고 SQLite로 전환한 뒤, REST API, 테스트 및 실시간 채팅을 단계별로 실습했습니다.",
+        "description": "Node.js 교재를 바탕으로 Express와 Sequelize로 SNS를 구축했습니다. SQLite 환경으로 전환하고 JWT 인증 REST API, Jest 테스트, Socket.IO 실시간 채팅을 단계별로 구현했습니다.",
+        "highlights": [
+          "Chapter 9 · Express 서버, Sequelize ORM, 게시글·해시태그·팔로우 및 SQLite 전환",
+          "Chapter 10 · JWT 인증, REST API, 버전 관리와 외부 서비스 연동 실습",
+          "Chapter 11 · Jest 단위·통합 테스트, 커버리지 측정 및 부하 테스트",
+          "Chapter 12 · Socket.IO를 기존 SNS에 통합하고 실시간 메시지와 GIF 전송 구현"
+        ],
+        "caseStudy": [
+          {
+            "title": "프로젝트 성격",
+            "body": "교재 9~12장의 예제를 따라 SNS에서 API, 테스트, 실시간 통신으로 실습 범위를 넓혔습니다.",
+            "id": "goal",
+            "media": []
+          },
+          {
+            "title": "실습 및 구현 내용",
+            "body": "직접 수행한 확장 작업은 MySQL에서 SQLite로 옮기기 위한 데이터베이스 설정·관련 코드 수정, 기존 SNS와 API 연동, 테스트 환경 구성, 기존 SNS에 채팅을 통합하는 일이었습니다.",
+            "id": "process",
+            "media": []
+          },
+          {
+            "title": "검증 결과",
+            "body": "Jest 단위·통합 테스트를 실행하고 커버리지 측정과 부하 테스트를 실습했습니다. API와 채팅을 추가한 뒤 기존 SNS 기능도 다시 확인했습니다.",
+            "id": "verification",
+            "media": []
+          },
+          {
+            "title": "배운 점",
+            "body": "서버 라우팅과 ORM의 모델·테이블 관계가 SNS 기능과 연결되는 과정, 기능을 확장할 때 기존 동작을 검증하는 방법을 익혔습니다.",
+            "id": "learning",
+            "media": []
+          }
+        ],
+        "illustration": {
+          "alt": "채팅방과 사용자 목록, 주고받은 메시지, GIF 예시와 입력창을 담은 NodeBird 채팅 삽화",
+          "caption": "실시간 채팅 UI 예시"
+        },
+        "workType": "교재 기반 백엔드 실습",
+        "cardTitle": "SNS에서 API, 테스트, 실시간 채팅으로 확장"
+      },
+      "en": {
+        "summary": "Built a social networking site with Express and Sequelize, migrated it to SQLite, then practiced REST APIs, testing, and real-time chat in stages.",
+        "description": "I built a social networking site with Express and Sequelize following a Node.js textbook. I switched to SQLite and worked through JWT-authenticated REST APIs, Jest tests, and Socket.IO chat in stages.",
+        "highlights": [
+          "Chapter 9 · Express server, Sequelize ORM, posts, hashtags, following, and SQLite migration",
+          "Chapter 10 · JWT authentication, REST API, versioning, and external service integration practice",
+          "Chapter 11 · Jest unit and integration tests, coverage measurement, and load testing",
+          "Chapter 12 · Socket.IO integration with the existing site, real-time messages, and GIF sharing"
+        ],
+        "caseStudy": [
+          {
+            "title": "Project context",
+            "body": "I followed chapters 9–12 of the textbook to progress from a social networking site to APIs, testing, and real-time communication.",
+            "id": "goal",
+            "media": []
+          },
+          {
+            "title": "Implementation and practice",
+            "body": "My own extensions included changing the database configuration and related code for the MySQL-to-SQLite migration, connecting the API to the existing site, setting up the test environment, and integrating chat.",
+            "id": "process",
+            "media": []
+          },
+          {
+            "title": "Verification",
+            "body": "I ran unit and integration tests in Jest and practiced measuring coverage and running load tests. After adding the API and chat, I also tested the existing features again.",
+            "id": "verification",
+            "media": []
+          },
+          {
+            "title": "What I learned",
+            "body": "I learned how server routing, ORM models, and table relationships support social features and how to check existing behavior when extending a project.",
+            "id": "learning",
+            "media": []
+          }
+        ],
+        "illustration": {
+          "alt": "NodeBird chat illustration showing rooms, users, exchanged messages, a sample GIF, and a message field",
+          "caption": "Real-time Chat UI Illustration"
+        },
+        "workType": "Textbook-based backend exercise",
+        "cardTitle": "Extending a social networking site with an API, tests, and chat"
+      },
+      "ja": {
+        "summary": "ExpressとSequelizeでSNSを構築してSQLiteに移行し、REST API、テスト、リアルタイムチャットを段階的に実習しました。",
+        "description": "Node.jsの教材をもとにExpressとSequelizeでSNSを構築しました。SQLiteに移行し、JWT認証付きREST API、Jestによるテスト、Socket.IOによるリアルタイムチャットを段階的に実装しました。",
+        "highlights": [
+          "Chapter 9 · Expressサーバー、Sequelize ORM、投稿・ハッシュタグ・フォロー、SQLiteへの移行",
+          "Chapter 10 · JWT認証、REST API、バージョン管理、外部サービス連携の実習",
+          "Chapter 11 · Jestによる単体・統合テスト、カバレッジ計測、負荷テスト",
+          "Chapter 12 · 既存SNSへのSocket.IO統合、リアルタイムメッセージとGIF送信"
+        ],
+        "caseStudy": [
+          {
+            "title": "プロジェクトの位置づけ",
+            "body": "教材の第9〜12章の例に沿って、SNSからAPI、テスト、リアルタイム通信へと実習を広げました。",
+            "id": "goal",
+            "media": []
+          },
+          {
+            "title": "実習・実装内容",
+            "body": "自分で行った拡張作業では、MySQLからSQLiteへの移行に伴うデータベース設定と関連コードの変更、既存SNSとAPIの連携、テスト環境の構築、既存SNSへのチャット統合に取り組みました。",
+            "id": "process",
+            "media": []
+          },
+          {
+            "title": "検証結果",
+            "body": "Jestで単体・統合テストを実行し、カバレッジ計測と負荷テストを実習しました。APIとチャットの追加後には既存機能も再確認しました。",
+            "id": "verification",
+            "media": []
+          },
+          {
+            "title": "学んだこと",
+            "body": "サーバーのルーティングやORMモデル、テーブル間の関係がSNS機能を支える仕組みと、機能を拡張する際に既存の動作を確かめる方法を学びました。",
+            "id": "learning",
+            "media": []
+          }
+        ],
+        "illustration": {
+          "alt": "チャットルームと参加者一覧、メッセージのやり取り、GIFの例、入力欄を示したNodeBirdのイメージ",
+          "caption": "リアルタイムチャットのUIイメージ"
+        },
+        "workType": "教材に基づくバックエンド実習",
+        "cardTitle": "SNSからAPI、テスト、リアルタイムチャットへ"
+      }
+    },
+    "kind": "implementation"
   }
 ]
 
@@ -503,104 +672,6 @@ export const archivedProjects = [
           {
             "title": "学んだこと",
             "body": "複数の制約をプログラムに落とし込む過程で、入力チェックと判定の順序を明確にする重要性を学びました。"
-          }
-        ]
-      }
-    }
-  },
-  {
-    "id": "nodebird",
-    "title": "Nodebird",
-    "category": "web",
-    "technologies": [
-      "Node.js",
-      "Express",
-      "Sequelize",
-      "SQLite"
-    ],
-    "githubUrl": null,
-    "translations": {
-      "ko": {
-        "summary": "SNS 웹 애플리케이션 실습",
-        "description": "Node.js 교재를 기반으로 Express와 SQLite를 활용하여 게시글, 해시태그, 팔로우 기능을 실습한 프로젝트입니다.",
-        "highlights": [
-          "Express 기반 웹 서버 실행",
-          "Sequelize를 활용한 데이터 관리",
-          "게시글과 해시태그 기능 실습",
-          "사용자 팔로우 기능 실습"
-        ],
-        "caseStudy": [
-          {
-            "title": "프로젝트 성격",
-            "body": "Node.js 교재의 예제를 기반으로 진행한 SNS 웹 애플리케이션 실습입니다. 독자적으로 처음부터 설계한 서비스가 아니라는 점을 명확히 밝힙니다."
-          },
-          {
-            "title": "실습 및 구현 내용",
-            "body": "Express 서버와 Sequelize·SQLite 관계형 데이터를 구성하고, 게시글 작성, 해시태그, 사용자 팔로우 기능을 실행하며 동작을 확인했습니다."
-          },
-          {
-            "title": "검증 결과",
-            "body": "로컬 8001번 포트에서 웹 서버를 실행하고 curl로 HTTP 200 응답을 확인했습니다. 브라우저에서 해시태그와 팔로우 기능도 확인했습니다."
-          },
-          {
-            "title": "배운 점",
-            "body": "서버 라우팅과 ORM 모델, 테이블 관계가 SNS 기능으로 연결되는 과정을 익혔습니다. 실행 환경과 네트워크 접근 문제를 점검하는 경험도 했습니다."
-          }
-        ]
-      },
-      "en": {
-        "summary": "Social networking application exercise",
-        "description": "A textbook-based Node.js project using Express and SQLite to practice posts, hashtags, and following features.",
-        "highlights": [
-          "Ran an Express web server",
-          "Practiced data management with Sequelize",
-          "Practiced posts and hashtags",
-          "Practiced user following functionality"
-        ],
-        "caseStudy": [
-          {
-            "title": "Project context",
-            "body": "A guided SNS application exercise based on a Node.js textbook, not an independently designed production service."
-          },
-          {
-            "title": "Implementation and practice",
-            "body": "Configured an Express server with Sequelize and SQLite relational data. Exercised posts, hashtags, and user-follow features."
-          },
-          {
-            "title": "Verification",
-            "body": "Started the local server on port 8001 and verified an HTTP 200 response using curl. Also checked hashtag and follow behavior in the browser."
-          },
-          {
-            "title": "What I learned",
-            "body": "Learned how routing, ORM models, and relational tables connect to SNS features, and gained experience troubleshooting local server and network access."
-          }
-        ]
-      },
-      "ja": {
-        "summary": "SNS Webアプリケーションの実習",
-        "description": "Node.jsの教材をもとに、ExpressとSQLiteを使用して投稿、ハッシュタグ、フォロー機能を学んだプロジェクトです。",
-        "highlights": [
-          "ExpressによるWebサーバーの起動",
-          "Sequelizeを用いたデータ管理の実習",
-          "投稿とハッシュタグ機能の実習",
-          "ユーザーフォロー機能の実習"
-        ],
-        "caseStudy": [
-          {
-            "title": "プロジェクトの位置づけ",
-            "body": "Node.jsの教材に基づくSNSアプリケーションの実習です。最初から独自設計した本番サービスではないことを明記します。"
-          },
-          {
-            "title": "実習・実装内容",
-            "body": "ExpressサーバーとSequelize・SQLiteのリレーショナルデータを構成し、投稿、ハッシュタグ、ユーザーフォロー機能を実行・確認しました。"
-          },
-          {
-            "title": "検証結果",
-            "body": "ローカルの8001番ポートでサーバーを起動し、curlでHTTP 200を確認しました。ブラウザでもハッシュタグとフォロー機能を確認しました。"
-          },
-          {
-            "title": "学んだこと",
-            "body": "ルーティング、ORMモデル、テーブル間の関係がSNS機能に結びつく仕組みを学び、ローカル環境やネットワークの問題を調査する経験も得ました。"
           }
         ]
       }

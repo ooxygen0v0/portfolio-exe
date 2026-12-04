@@ -35,7 +35,7 @@
     "viewLive": "公開サイトを見る",
     "categoryLabel": "プロジェクトのカテゴリ",
     "futureTitle": "今後のプロジェクトと挑戦",
-    "futureIntro": "以下は今後の計画や参加検討の段階です。完了した取り組みとは区別し、技術は予定として記載しています。"
+    "futureIntro": "今後取り組みたい開発プロジェクトや学習目標、キャリアに関する計画を紹介します。記載している技術やスキルは使用予定または関連するものであり、完成済みのプロジェクトとは区別しています。"
   },
   "terminal": {
     "welcome": "Portfolio.exe ターミナルへようこそ。",
@@ -74,17 +74,15 @@
     "title": "お問い合わせ",
     "intro": "制作したプロジェクトや開発経験をご覧いただけます。ご連絡の際は、以下の連絡先をご利用ください。",
     "githubTitle": "GitHub",
-    "githubDescription": "公開リポジトリや開発プロジェクトをご覧いただけます。",
     "githubNotSet": "GitHubアカウントが設定されていません。",
     "openGithub": "GitHubを見る",
     "copyLink": "リンクをコピー",
     "copied": "プロフィールのURLをコピーしました。",
     "copyFailed": "コピーできませんでした。プロフィールのリンクから直接アクセスしてください。",
     "emailTitle": "メール",
-    "emailDescription": "メールでご連絡いただけます。",
     "sendEmail": "メールを送信",
     "projectsTitle": "プロジェクトに興味がありますか？",
-    "projectsDescription": "miniOS、Portfolio.exe、Linuxカーネルの分析・実験を紹介します。",
+    "projectsDescription": "miniOS、Portfolio.exe、Linuxカーネル解析、NodeBirdの各プロジェクトを紹介します。",
     "viewProjects": "プロジェクトを見る"
   },
   "github": {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { getLocalized } from '../utils/getLocalized'
+import ProjectIllustration from './ProjectIllustration'
 
 function ProjectCard({ project }) {
   const { t, i18n } = useTranslation()
@@ -9,6 +10,7 @@ function ProjectCard({ project }) {
   return (
     <article className="group flex h-full min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-cyan-400">
       <h3 className="text-xl font-bold leading-snug text-slate-900 [overflow-wrap:anywhere] dark:text-white sm:text-2xl">{content.cardTitle}</h3>
+      <ProjectIllustration src={project.illustrationSrc} copy={content.illustration} />
       <p className="mt-4 flex-1 leading-7 text-slate-600 dark:text-slate-400">
         {content.summary}
       </p>

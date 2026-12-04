@@ -35,7 +35,7 @@
     "viewLive": "View live site",
     "categoryLabel": "Project categories",
     "futureTitle": "Upcoming Projects & Challenges",
-    "futureIntro": "These are future plans and opportunities being explored, separate from completed work. Technology lists are provisional."
+    "futureIntro": "These are future development projects, learning goals, and career plans. The listed technologies and skills are prospective or relevant to each goal and are distinguished from completed projects."
   },
   "terminal": {
     "welcome": "Welcome to Portfolio.exe Terminal.",
@@ -74,17 +74,15 @@
     "title": "Get in Touch",
     "intro": "Feel free to explore my projects and development experience or reach out through the channels below.",
     "githubTitle": "GitHub",
-    "githubDescription": "Explore my public repositories and development projects.",
     "githubNotSet": "GitHub account is not configured.",
     "openGithub": "Visit GitHub",
     "copyLink": "Copy Link",
     "copied": "Profile URL copied.",
     "copyFailed": "Unable to copy. Please open the profile link directly.",
     "emailTitle": "Email",
-    "emailDescription": "You can contact me by email.",
     "sendEmail": "Send Email",
     "projectsTitle": "Interested in My Projects?",
-    "projectsDescription": "Explore miniOS, Portfolio.exe, and Linux kernel analysis and experiments.",
+    "projectsDescription": "Explore my projects: miniOS, Portfolio.exe, Linux Kernel Analysis, and NodeBird.",
     "viewProjects": "Explore Projects"
   },
   "github": {

@@ -2,11 +2,12 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
 function SkillCard({ name, description, category, project, usage }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const separator = i18n.resolvedLanguage === 'ja' ? '：' : ': '
   return (
     <article
       className="
-        min-w-0 rounded-xl border border-slate-200
+        flex h-full min-w-0 flex-col rounded-xl border border-slate-200
         bg-white p-6 shadow-sm
         transition-all duration-300
         hover:-translate-y-1
@@ -26,7 +27,7 @@ function SkillCard({ name, description, category, project, usage }) {
 
       <span
         className="
-          mt-5 inline-block rounded-md
+          mt-5 w-fit rounded-md
           bg-sky-50 px-3 py-1
           text-xs text-sky-700
           dark:bg-slate-800 dark:text-cyan-400
@@ -34,8 +35,20 @@ function SkillCard({ name, description, category, project, usage }) {
       >
         {category}
       </span>
-      {project && <Link to={`/projects/${project.id}`} className="mt-5 flex min-h-11 items-center gap-2 text-sm font-medium text-sky-700 dark:text-cyan-400">{t('ux.related')}: {project.title} <span aria-hidden="true">→</span></Link>}
-      {!project && usage && <p className="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-400">{t('ux.study')}: {usage}</p>}
+      {(project || usage) && (
+        <div className="mt-auto pt-4">
+          {project ? (
+            <Link to={`/projects/${project.id}`} className="flex min-h-11 items-center gap-2 text-sm font-medium text-sky-700 dark:text-cyan-400">
+              <span>{t('ux.related')}{separator}{project.title}</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <p className="flex min-h-11 items-center text-sm leading-6 text-slate-600 dark:text-slate-400">
+              <span>{t('ux.study')}{separator}{usage}</span>
+            </p>
+          )}
+        </div>
+      )}
     </article>
   )
 }

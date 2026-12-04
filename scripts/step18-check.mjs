@@ -7,7 +7,7 @@
 import { access, readFile } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { projects, projectCategories } from '../src/data/projects.js'
+import { projects, archivedProjects, projectCategories } from '../src/data/projects.js'
 import { skills, categories } from '../src/data/skills.js'
 import { profile, professionalExperience, experiences, learningStories, languageExperiences, certifications } from '../src/data/profile.js'
 import { futureProjects, futureProjectStatuses } from '../src/data/futureProjects.js'
@@ -121,7 +121,7 @@ if (languages.every(l => Object.keys(dictionaries[l]).length > 0)) {
 if (!Array.isArray(projects) || !Array.isArray(projectCategories)) {
   fail('projects 또는 projectCategories 데이터가 배열이 아닙니다')
 } else {
-  checkUnique(projects, '프로젝트')
+  checkUnique([...projects, ...archivedProjects], '대표 및 보관 프로젝트')
   const projectCats = new Set(projectCategories.map(item => item.id))
   for (const project of projects) {
     if (!nonEmptyText(project.id) || !nonEmptyText(project.title)) fail('프로젝트 id/title 누락')
@@ -150,10 +150,13 @@ if (!Array.isArray(skills) || !Array.isArray(categories)) {
 } else {
   checkUnique(skills, '스킬')
   const valid = new Set(categories.map(item => item.id))
+  const projectIds = new Set([...projects, ...archivedProjects].map(item => item.id))
   for (const skill of skills) {
     if (!nonEmptyText(skill.name) || !valid.has(skill.category)) fail(`스킬 데이터 오류: ${skill.name ?? skill.id}`)
+    if (skill.projectId && !projectIds.has(skill.projectId)) fail(`${skill.name}: 존재하지 않는 프로젝트 ${skill.projectId}`)
     for (const language of languages) {
       if (!nonEmptyText(skill.translations?.[language]?.description)) fail(`${skill.name}/${language}: 기술 설명 누락`)
+      if (skill.name === 'Python' && !nonEmptyText(skill.translations?.[language]?.usage)) fail(`${language}: Python 학습 경험 누락`)
     }
   }
   ok(`스킬 ${skills.length}개 × 3개 언어 설명 확인`)
@@ -172,13 +175,17 @@ if (!isObject(profile) || !Array.isArray(experiences) || !Array.isArray(certific
   ok(`자기소개, 활동 ${experiences.length}개, 자격증 ${certifications.length}개 확인`)
 }
 
-// v1.1 콘텐츠 계약: 실무 경력·보유 자격·완료 작업과 계획의 구분을 검사합니다.
+// 최종 콘텐츠의 이력, 자격과 프로젝트 구성을 검사합니다.
 if (professionalExperience.startDate !== '2020-05-18' || professionalExperience.endDate !== '2021-11-21') fail('KATUSA 복무 기간 확인 필요')
-if (!certifications.some(item => item.id === 'network-admin-2')) fail('네트워크관리사 2급 누락')
+for (const id of ['sqld', 'adsp', 'network-admin-2', 'jlpt-n2']) {
+  if (!certifications.some(item => item.id === id)) fail(`자격증 누락: ${id}`)
+}
 checkUnique(certifications, '자격증')
 checkUnique(futureProjects, '향후 계획')
-const expectedWork = ['minios', 'portfolio-exe', 'linux-kernel-analysis']
-if (projects.length !== expectedWork.length || expectedWork.some(id => !projects.some(item => item.id === id))) fail('v1.1 대표 작업 구성이 요청과 다릅니다')
+const expectedWork = ['minios', 'portfolio-exe', 'linux-kernel-analysis', 'nodebird']
+if (projects.length !== expectedWork.length || expectedWork.some(id => !projects.some(item => item.id === id))) fail('최종 대표 프로젝트 구성이 요청과 다릅니다')
+if (!archivedProjects.some(item => item.id === 'campus-scheduler')) fail('Campus Scheduler 보관 항목 누락')
+if (futureProjects.map(item => item.id).join(',') !== 'hexaverse,python-data-analysis,japan-it-internship') fail('향후 계획의 구성 또는 순서 확인 필요')
 if (projects.find(item => item.id === 'linux-kernel-analysis')?.kind !== 'analysis') fail('Linux 작업은 분석·실험으로 구분해야 합니다')
 const portfolioProject = projects.find(item => item.id === 'portfolio-exe')
 if (portfolioProject?.githubUrl !== 'https://github.com/ooxygen0v0/portfolio-exe' || portfolioProject?.liveUrl !== 'https://ooxygen0v0.github.io/portfolio-exe/') fail('Portfolio.exe 소스/배포 링크 확인 필요')
@@ -214,7 +221,7 @@ for (const language of languages) {
   }
   if (!nonEmptyText(getLocalized(certifications.find(item => item.id === 'network-admin-2'), language).name)) fail(`${language}: 네트워크관리사 자격증 번역 누락`)
 }
-ok('v1.1 자기소개·KATUSA·자격증·대표 작업·향후 계획의 3개 언어 콘텐츠 확인')
+ok('최종 자기소개·KATUSA·자격증·대표 작업·향후 계획의 3개 언어 콘텐츠 확인')
 
 console.log(results.join('\n'))
 if (warnings.length) {

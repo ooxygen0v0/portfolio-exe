@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">NodeBird · Real-time chat</title><desc id="desc">Illustration of a chat workspace with rooms, people, messages and an original GIF preview.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#102b40"/><stop offset="1" stop-color="#101529"/></linearGradient><linearGradient id="gif" x2="1" y2="1"><stop stop-color="#174d57"/><stop offset="1" stop-color="#1b2d60"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<path d="M0 470 180 540H0m960-470L780 0h180" fill="#27445a" opacity=".5"/>
+<g font-family="system-ui,sans-serif" fill="#eef5ff">
+<rect x="42" y="34" width="876" height="472" rx="23" fill="#0c1728" stroke="#385369" stroke-width="2"/>
+<path d="M43 103h874M273 104v401" stroke="#304659" stroke-width="2"/>
+<rect x="66" y="55" width="31" height="29" rx="9" fill="#86e3db"/><path d="M73 64h16v10h-8l-5 4v-4h-3z" fill="#143247"/>
+<text x="109" y="77" font-size="25" font-weight="750">NodeBird</text>
+<text x="870" y="76" text-anchor="end" font-size="14" fill="#bad6e3" letter-spacing="1.8">REAL-TIME CHAT</text>
+<text x="67" y="139" font-size="13" letter-spacing="2" fill="#9db5c8">ROOMS</text>
+<rect x="57" y="151" width="200" height="38" rx="8" fill="#1b4154"/><text x="69" y="176" fill="#a9f2eb" font-size="17">#  studio</text>
+<text x="69" y="217" font-size="16" fill="#b6cadb">#  releases</text><text x="69" y="250" font-size="16" fill="#b6cadb">#  off-topic</text>
+<path d="M67 276h180" stroke="#304659"/>
+<text x="67" y="309" font-size="13" letter-spacing="2" fill="#9db5c8">PEOPLE</text>
+<circle cx="78" cy="339" r="10" fill="#80dbba"/><text x="99" y="345" font-size="16">Mina</text>
+<circle cx="78" cy="375" r="10" fill="#9ba6eb"/><text x="99" y="381" font-size="16">Jun</text>
+<circle cx="78" cy="411" r="10" fill="#e4ae89"/><text x="99" y="417" font-size="16">Ari</text>
+<text x="301" y="139" font-size="21" font-weight="680"># studio</text><circle cx="768" cy="133" r="4" fill="#80dbba"/><text x="780" y="137" font-size="13" fill="#adcad9">3 online</text>
+<path d="M294 153h597" stroke="#304659"/>
+<circle cx="316" cy="184" r="15" fill="#80dbba"/><text x="316" y="189" text-anchor="middle" font-size="13" font-weight="700" fill="#143247">M</text>
+<text x="343" y="184" font-size="13" fill="#bad6e3">Mina · 14:02</text>
+<rect x="342" y="195" width="267" height="39" rx="10" fill="#20354b"/><text x="356" y="220" font-size="16">Chat is ready for a test.</text>
+<rect x="607" y="245" width="276" height="38" rx="10" fill="#245269"/><text x="623" y="269" font-size="16">Looks good. Try a GIF?</text>
+<text x="343" y="307" font-size="13" fill="#bad6e3">Mina · 14:03</text>
+<rect x="342" y="317" width="216" height="109" rx="11" fill="url(#gif)"/>
+<circle cx="446" cy="372" r="30" fill="#407e8c" opacity=".65"/><path d="M446 342q4 23 27 30-23 4-27 27-5-23-27-27 22-7 27-30z" fill="#99f4da"/><path d="m482 345 3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#d7e2fb"/>
+<rect x="352" y="390" width="37" height="24" rx="5" fill="#0c1728"/><text x="370" y="407" text-anchor="middle" font-size="12" font-weight="700">GIF</text>
+<rect x="297" y="446" width="589" height="39" rx="10" fill="#18293d" stroke="#36536a"/><text x="311" y="471" font-size="15" fill="#a6bed1">Write a message…</text><rect x="796" y="451" width="84" height="29" rx="7" fill="#86e3db"/><text x="838" y="471" font-size="14" text-anchor="middle" fill="#102a3e" font-weight="750">Send</text>
+</g></svg>

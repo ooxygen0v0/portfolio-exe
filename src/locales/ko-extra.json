@@ -35,7 +35,7 @@
     "viewLive": "배포 사이트 보기",
     "categoryLabel": "프로젝트 카테고리",
     "futureTitle": "앞으로의 프로젝트와 도전",
-    "futureIntro": "아래 항목은 향후 계획과 참가 탐색 단계이며, 완료한 작업과 구분합니다. 기술 목록은 예상 기술입니다."
+    "futureIntro": "향후 개발하고 싶은 프로젝트와 학습 및 진로 계획을 소개합니다. 기술 목록은 예상 기술과 관련 역량이며 완료된 프로젝트와 구분합니다."
   },
   "terminal": {
     "welcome": "Portfolio.exe 터미널에 오신 것을 환영합니다.",
@@ -74,17 +74,15 @@
     "title": "연락처",
     "intro": "제 프로젝트와 개발 경험을 더 자세히 확인하거나 연락하고 싶다면 아래 채널을 이용해 주세요.",
     "githubTitle": "GitHub",
-    "githubDescription": "공개 저장소와 개발 프로젝트를 확인할 수 있습니다.",
     "githubNotSet": "GitHub 계정이 설정되지 않았습니다.",
     "openGithub": "GitHub 방문",
     "copyLink": "링크 복사",
     "copied": "프로필 주소를 복사했습니다.",
     "copyFailed": "복사하지 못했습니다. 프로필 링크를 직접 열어 주세요.",
     "emailTitle": "이메일",
-    "emailDescription": "이메일을 통해 연락할 수 있습니다.",
     "sendEmail": "이메일 보내기",
     "projectsTitle": "프로젝트가 궁금하신가요?",
-    "projectsDescription": "miniOS、Portfolio.exe、Linux 커널 분석·실험을 소개합니다.",
+    "projectsDescription": "miniOS, Portfolio.exe, Linux 커널 분석 및 NodeBird 프로젝트를 소개합니다.",
     "viewProjects": "프로젝트 살펴보기"
   },
   "github": {

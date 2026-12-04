@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { futureProjects } from '../data/futureProjects'
 import { getLocalized } from '../utils/getLocalized'
 import Reveal from './Reveal'
+import ProjectIllustration from './ProjectIllustration'
 
 function FutureProjects() {
   const { t, i18n } = useTranslation()
@@ -15,10 +16,11 @@ function FutureProjects() {
         {futureProjects.map((item, index) => {
           const content = getLocalized(item, language)
           return (
-            <Reveal key={item.id} delay={index * 0.08} className="h-full">
+            <Reveal key={item.id} delay={index * 0.08} className="h-full min-w-0">
               <article className="flex h-full min-w-0 flex-col rounded-xl border border-dashed border-slate-300 bg-white p-5 dark:border-slate-600 dark:bg-slate-900 sm:p-6">
                 <span className="w-fit rounded-md bg-amber-50 px-3 py-1 text-sm font-medium text-amber-900 dark:bg-amber-950 dark:text-amber-200">{content.statusLabel}</span>
                 <h3 className="mt-4 text-xl font-semibold [overflow-wrap:anywhere]">{item.title}</h3>
+                <ProjectIllustration src={item.illustrationSrc} copy={content.illustration} />
                 <p className="mt-4 leading-8 text-slate-600 dark:text-slate-400">{content.description}</p>
                 <ul className="mt-4 list-disc space-y-2 pl-5 leading-7 text-slate-700 dark:text-slate-300">
                   {content.goals.map(goal => <li key={goal}>{goal}</li>)}

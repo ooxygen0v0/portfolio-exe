@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+<title id="title">HexaVerse · Game concept</title><desc id="desc">Strategy game board with terrain, roads, buildings and a panel for turns, dice, resources and players.</desc>
+<defs>
+<path id="tile" d="M0-46 40-23V23L0 46-40 23V-23Z" stroke="#111f33" stroke-width="2"/>
+<g id="forest" fill="#a1dfb2"><path d="m-13 15 13-26 13 26zm15 0 11-21 11 21zM-24 15l11-20 9 20z"/><path d="M-1 11h3v10h-3z"/></g>
+<g id="mountain" fill="#cfdfec"><path d="m-25 15 17-24 10 15 9-20 16 29H9L2 9-2 15z"/><path d="m-8-9 5 7h-9zm19-5 6 10H7z" fill="#edf6ff"/></g>
+<g id="plain" fill="none" stroke="#f2d492" stroke-width="2.5" stroke-linecap="round"><path d="M-18 15Q-4-7 13-4M-5 16Q6 3 23 7M-25 8Q-17 0-6-3"/></g>
+<path id="house" d="M-10 0 0-8 10 0v10h-20z" stroke="#152538" stroke-width="2" stroke-linejoin="round"/>
+</defs>
+<rect width="960" height="540" fill="#0e192b"/>
+<rect x="20" y="20" width="920" height="500" rx="22" fill="#132239" stroke="#34475c" stroke-width="2"/>
+<path d="M20 88h920" stroke="#34475c"/>
+<g font-family="system-ui,sans-serif" fill="#edf5ff">
+<path d="m61 39 15 9v17l-15 8-15-8V48z" fill="#7de1d1"/><path d="m55 51 6-4 6 4v10l-6 4-6-4z" fill="#1b354a"/>
+<text x="90" y="64" font-size="27" font-weight="750">HexaVerse</text>
+<text x="910" y="61" text-anchor="end" font-size="13" fill="#a8c4d4" letter-spacing="2">STRATEGY BOARD · CONCEPT</text>
+<rect x="39" y="104" width="571" height="396" rx="16" fill="#182b41"/>
+    <g transform="translate(240 150)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(324 150)"><use href="#tile" fill="#4d6077"/><use href="#mountain" transform="translate(0 -7)"/></g>
+    <g transform="translate(408 150)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(198 222)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(282 222)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(366 222)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(450 222)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(156 294)"><use href="#tile" fill="#4d6077"/><use href="#mountain" transform="translate(0 -7)"/></g>
+    <g transform="translate(240 294)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(324 294)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(408 294)"><use href="#tile" fill="#4d6077"/><use href="#mountain" transform="translate(0 -7)"/></g>
+    <g transform="translate(492 294)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(198 366)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(282 366)"><use href="#tile" fill="#4d6077"/><use href="#mountain" transform="translate(0 -7)"/></g>
+    <g transform="translate(366 366)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(450 366)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(240 438)"><use href="#tile" fill="#806742"/><use href="#plain" transform="translate(0 -7)"/></g>
+    <g transform="translate(324 438)"><use href="#tile" fill="#376755"/><use href="#forest" transform="translate(0 -7)"/></g>
+    <g transform="translate(408 438)"><use href="#tile" fill="#4d6077"/><use href="#mountain" transform="translate(0 -7)"/></g>
+<g fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="m242 271 40-23v-24l42-24" stroke="#ffd394"/><path d="m364 315 42 24 42-24v-41" stroke="#8edecf"/><path d="m240 414 42-24 42 24" stroke="#a5b7f5"/></g>
+<g fill="#ffd394"><use href="#house" x="242" y="271"/><use href="#house" x="324" y="200"/></g><g fill="#8edecf"><use href="#house" x="364" y="315"/><use href="#house" x="448" y="274"/></g><use href="#house" x="240" y="414" fill="#a5b7f5"/>
+<rect x="628" y="104" width="292" height="396" rx="16" fill="#1b2d44"/>
+<text x="650" y="135" fill="#aac5d4" font-size="13" letter-spacing="2">TURN 04</text><text x="650" y="164" font-size="21" font-weight="680">Mina to play</text>
+<g fill="#e5eff5"><rect x="650" y="180" width="34" height="34" rx="8"/><rect x="691" y="180" width="34" height="34" rx="8"/></g>
+<g fill="#213c56"><circle cx="658" cy="188" r="2.6"/><circle cx="676" cy="206" r="2.6"/><circle cx="699" cy="188" r="2.6"/><circle cx="708" cy="197" r="2.6"/><circle cx="717" cy="206" r="2.6"/></g>
+<rect x="744" y="180" width="154" height="34" rx="8" fill="#7de1d1"/><text x="821" y="202" text-anchor="middle" fill="#0e2c39" font-size="14" font-weight="750">End turn</text>
+<path d="M650 229h248M650 333h248" stroke="#3d5369"/>
+<text x="650" y="255" fill="#aac5d4" font-size="13" letter-spacing="2">RESOURCES</text>
+<g font-size="13" text-anchor="middle"><rect x="650" y="268" width="76" height="44" rx="8" fill="#376755"/><text x="688" y="295">Wood  3</text><rect x="735" y="268" width="76" height="44" rx="8" fill="#4d6077"/><text x="773" y="295">Stone  2</text><rect x="820" y="268" width="78" height="44" rx="8" fill="#806742"/><text x="859" y="295">Grain  4</text></g>
+<text x="650" y="359" fill="#aac5d4" font-size="13" letter-spacing="2">PLAYERS</text>
+<g font-size="16"><circle cx="657" cy="381" r="5" fill="#ffd394"/><text x="674" y="387">Mina</text><text x="892" y="387" text-anchor="end">5 pts</text><circle cx="657" cy="419" r="5" fill="#8edecf"/><text x="674" y="425">Jun</text><text x="892" y="425" text-anchor="end">4 pts</text><circle cx="657" cy="457" r="5" fill="#a5b7f5"/><text x="674" y="463">Ari</text><text x="892" y="463" text-anchor="end">3 pts</text></g>
+</g></svg>

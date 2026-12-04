@@ -28,7 +28,7 @@ export const profile = {
           "label": "Background",
           "title": "관심과 학습 방향",
           "paragraphs": [
-            "2026년 현재 컴퓨터공학과 2학년으로 Python, C, Java와 React·Node.js를 공부하고 있습니다. 이 포트폴리오에는 직접 시도한 작업과 배운 내용을 담았습니다."
+            "2026년 현재 컴퓨터공학과 2학년으로 Python, C, Java, JavaScript를 배우며 프로그래밍과 컴퓨터공학의 기초를 공부하고 있습니다. 소프트웨어와 컴퓨터 시스템이 동작하는 방식에 관심이 있습니다."
           ]
         },
         {
@@ -36,7 +36,7 @@ export const profile = {
           "label": "Experience",
           "title": "현장에서 배운 IT",
           "paragraphs": [
-            "카투사 IT 실무에서 사용자의 상황을 이해하고 필요한 내용을 정확하게 전달하는 일이 중요하다는 점을 배웠습니다. 당시의 경험은 이후 전공에서 배우는 개념을 실제 사용 환경과 연결해 생각하는 바탕이 되었습니다."
+            "카투사 IT Specialist로 IT 인프라와 Help Desk 사용자 기술 지원 업무를 맡으며 영어로 소통했습니다. 사용자의 상황을 이해하고 필요한 내용을 정확히 전달한 경험은 전공 개념을 실제 사용 환경과 연결하는 바탕이 되었습니다."
           ]
         },
         {
@@ -44,8 +44,8 @@ export const profile = {
           "label": "Learning",
           "title": "이론을 코드로 확인하기",
           "paragraphs": [
-            "2025년부터는 프로그래밍과 컴퓨터공학의 기초를 공부하고, 2026년에는 자료구조와 컴퓨터구조를 통해 프로그램의 내부 동작을 살펴보았습니다. 자료구조를 배우면서 데이터의 저장 방식과 알고리즘의 처리 과정이 서로 연결되어 있다는 점에 관심을 갖게 되었습니다. 코드의 실행 순서와 상태 변화를 따라가며 개념이 실제로 어떻게 동작하는지 이해하려고 합니다.",
-            "운영체제 miniOS 실습에서는 CPU가 다음에 실행할 작업을 고르는 Round-Robin 스케줄러와 READY 큐, 공유 자원 접근을 조정하는 세마포어와 뮤텍스를 구현했습니다. 프로세스 상태와 큐의 일관성을 함께 관리하고, 테스트로 동작을 확인했습니다. Linux 커널 소스와 스케줄링 정책·nice 값 실험을 통해 이론, 코드, 관찰 결과를 연결했습니다. 구체적인 검증 결과는 프로젝트 상세에서 확인할 수 있습니다."
+            "2025년에 프로그래밍과 컴퓨터공학 기초를 공부하기 시작했습니다. Python으로 자료구조와 알고리즘을 실습하고, 컴퓨터구조와 데이터통신을 공부하며 프로그램의 내부 동작과 데이터가 오가는 과정을 살펴보았습니다. Java로 객체지향 프로그래밍도 실습했습니다.",
+            "C 기반 miniOS 실습에서 Round-Robin 스케줄링, 세마포어·뮤텍스 동기화와 메모리 프레임 관리를 다뤘습니다. Linux 커널 소스에서는 프로세스와 스케줄링, 가상 메모리 관리 흐름을 분석했습니다."
           ]
         },
         {
@@ -53,7 +53,8 @@ export const profile = {
           "label": "Development",
           "title": "배운 기술을 하나의 사이트로",
           "paragraphs": [
-            "웹에서는 React와 Vite로 Portfolio.exe를 제작하고 GitHub Pages에 배포했습니다. 컴포넌트를 나누고 상태를 관리하는 일에 더해 한국어·영어·일본어, 라이트·다크 모드, 반응형 화면과 터미널 인터랙션을 하나의 사이트에 담았습니다. Git과 GitHub로 변경 사항을 관리하면서 기능의 동작과 방문자의 읽기·탐색 경험을 함께 살펴보았습니다. 배운 기술을 하나의 사이트로 연결하는 경험이었습니다."
+            "웹에서는 React와 Vite로 Portfolio.exe를 제작하고 GitHub Pages에 배포했습니다. 컴포넌트를 나누고 상태를 관리하는 일에 더해 한국어·영어·일본어, 라이트·다크 모드, 반응형 화면과 터미널 인터랙션을 하나의 사이트에 담았습니다. Git과 GitHub로 변경 사항을 관리하면서 기능의 동작과 방문자의 읽기·탐색 경험을 함께 살펴보았습니다. 배운 기술을 하나의 사이트로 연결하는 경험이었습니다.",
+            "NodeBird에서는 Node.js 교재를 따라 Express와 Sequelize로 SNS를 구현했습니다. 기존 MySQL 실습 환경을 SQLite로 전환하고 JWT 기반 REST API와 Jest 단위·통합 테스트를 실습했습니다. Socket.IO 채팅을 기존 SNS에 통합한 뒤 기존 기능도 다시 확인했습니다."
           ]
         },
         {
@@ -61,7 +62,8 @@ export const profile = {
           "label": "Next Step",
           "title": "다음 공부와 진로 탐색",
           "paragraphs": [
-            "Python과 Pandas 학습을 NumPy와 데이터 정제·분석 프로젝트로 이어 가고 싶습니다. 시스템·웹·데이터 분야의 프로젝트를 통해 진로를 구체화하고, 영어 업무 경험과 일본어 역량도 국제적인 기술 환경에서 활용하고 싶습니다."
+            "현재 Python과 Pandas를 학습하며 데이터 분석 역량을 쌓고 있습니다. 앞으로는 NumPy와 실제 데이터를 활용한 분석 프로젝트를 진행하고, 보드게임 카탄에서 영감을 받은 웹 기반 전략 게임을 개인 프로젝트로 개발할 계획입니다.",
+            "또한 영어와 일본어 역량을 꾸준히 발전시키며 일본 IT 기업의 인턴십에 도전하고, 해외 소프트웨어 개발 환경을 경험하고자 합니다."
           ]
         }
       ],
@@ -97,7 +99,7 @@ export const profile = {
           "label": "Background",
           "title": "Interests and direction",
           "paragraphs": [
-            "I am a second-year Computer Engineering student in 2026, studying Python, C, Java, React and Node.js. This portfolio records the work I have tried and what I learned."
+            "I am a second-year Computer Engineering student in 2026. I am building my computing and programming foundations with Python, C, Java, and JavaScript, and I am interested in how software and computer systems work."
           ]
         },
         {
@@ -105,7 +107,7 @@ export const profile = {
           "label": "Experience",
           "title": "IT in practice",
           "paragraphs": [
-            "Practical IT work as a KATUSA taught me the importance of understanding users and communicating clearly. It gave me a foundation for connecting concepts from my later studies with real usage environments."
+            "As a KATUSA IT Specialist, I worked on IT infrastructure and Help Desk support and communicated in English. Understanding users and conveying information clearly helped me connect later coursework to how people use technology."
           ]
         },
         {
@@ -113,8 +115,8 @@ export const profile = {
           "label": "Learning",
           "title": "Connecting theory and code",
           "paragraphs": [
-            "I began studying programming and computing fundamentals in 2025. In 2026, data structures and computer architecture helped me examine how programs work internally. I became interested in the relationship between data representation and algorithm execution. I follow execution order and changes in state to understand how concepts work in actual code.",
-            "In miniOS, I implemented a Round-Robin scheduler and READY queue to choose which task uses the CPU next, plus semaphores and mutexes to coordinate shared resources. I managed consistency between process states and queues and checked behavior through tests. Linux source analysis and experiments with policies and nice values helped connect theory, code and observations. Verification details are available on the project page."
+            "I began studying programming and computing fundamentals in 2025. I practiced data structures and algorithms in Python and studied computer architecture and data communications to see how programs work and how data moves between systems. I also practiced object-oriented programming in Java.",
+            "In the C-based miniOS labs, I worked on Round-Robin scheduling, semaphore and mutex synchronization, and memory frame management. I traced process, scheduling, and virtual memory management in the Linux kernel source."
           ]
         },
         {
@@ -122,7 +124,8 @@ export const profile = {
           "label": "Development",
           "title": "Bringing a website together",
           "paragraphs": [
-            "For the web, I built Portfolio.exe with React and Vite and deployed it on GitHub Pages. Alongside components and state management, I brought together Korean, English, and Japanese content, light and dark themes, responsive layouts, and an interactive terminal. While managing changes with Git and GitHub, I considered both feature behavior and how visitors read and navigate the site. It was an opportunity to bring the technologies I had learned together in one website."
+            "For the web, I built Portfolio.exe with React and Vite and deployed it on GitHub Pages. Alongside components and state management, I brought together Korean, English, and Japanese content, light and dark themes, responsive layouts, and an interactive terminal. While managing changes with Git and GitHub, I considered both feature behavior and how visitors read and navigate the site. It was an opportunity to bring the technologies I had learned together in one website.",
+            "For NodeBird, I followed a Node.js textbook to build a social networking site with Express and Sequelize. I migrated the exercise from MySQL to SQLite and practiced JWT-based REST APIs and Jest unit and integration tests. I integrated Socket.IO chat into the existing site and checked the earlier features again."
           ]
         },
         {
@@ -130,7 +133,8 @@ export const profile = {
           "label": "Next Step",
           "title": "Learning ahead and exploring a career",
           "paragraphs": [
-            "I want to extend my Python and Pandas studies into NumPy and data cleaning and analysis projects. Projects across systems, web and data will help clarify my career direction. I also hope to use my English work experience and Japanese skills in international technical settings."
+            "I am currently studying Python and pandas to develop my data analysis skills. I plan to expand my learning through NumPy and real-world data analysis projects, as well as develop a personal web-based strategy game inspired by the board game CATAN.",
+            "I also aim to continue improving my English and Japanese, pursue internship opportunities at IT companies in Japan, and gain experience in an international software development environment."
           ]
         }
       ],
@@ -166,7 +170,7 @@ export const profile = {
           "label": "Background",
           "title": "関心と学習の方向",
           "paragraphs": [
-            "2026年現在、コンピュータ工学科の2年生としてPython、C、JavaとReact・Node.jsを学んでいます。このポートフォリオには実際の取り組みと学びをまとめました。"
+            "2026年現在、コンピュータ工学科の2年生です。Python、C、Java、JavaScriptでプログラミングとコンピュータ工学の基礎を学びながら、ソフトウェアやコンピュータシステムの仕組みに関心を持っています。"
           ]
         },
         {
@@ -174,7 +178,7 @@ export const profile = {
           "label": "Experience",
           "title": "現場で学んだIT",
           "paragraphs": [
-            "KATUSAでのIT実務を通じ、利用者の状況を理解し、必要な情報を正確に伝える重要性を学びました。その経験は、専攻で学ぶ概念を実際の利用環境と結び付けて考える土台です。"
+            "KATUSAのIT SpecialistとしてITインフラとHelp Deskでの利用者支援を担当し、英語で業務上のやり取りを行いました。利用者の状況を理解し、必要な情報を正確に伝えた経験は、専攻の学びを実際の利用環境と結び付ける基礎になりました。"
           ]
         },
         {
@@ -182,8 +186,8 @@ export const profile = {
           "label": "Learning",
           "title": "理論とコードをつなぐ",
           "paragraphs": [
-            "2025年からプログラミングとコンピュータ工学の基礎を学び、2026年にはデータ構造やコンピュータアーキテクチャを通じてプログラムの内部動作を考えました。データの保持方法とアルゴリズムの処理過程の関係に関心を持ち、コードの実行順序や状態の変化を追い、概念が実際にどう動くのかを理解するようにしています。",
-            "miniOS実習では、CPUが次に実行する処理を選ぶRound-RobinスケジューラとREADYキュー、共有資源のアクセスを調整するセマフォとミューテックスを実装しました。状態とキューの整合性を管理し、テストで動作を確認。Linuxのソース分析と方針・nice値の実験で、理論とコード、観察結果を結び付けました。検証結果はプロジェクト詳細で確認できます。"
+            "2025年からプログラミングとコンピュータ工学の基礎を学び始めました。Pythonでデータ構造とアルゴリズムを実習し、コンピュータアーキテクチャとデータ通信を通じて、プログラムの内部動作やデータが伝わる仕組みを調べました。Javaではオブジェクト指向プログラミングを実習しました。",
+            "C言語を使ったminiOS実習では、Round-Robinスケジューリング、セマフォとミューテックスによる同期、メモリフレーム管理に取り組みました。Linuxカーネルのソースでは、プロセスとスケジューリング、仮想メモリ管理の流れを分析しました。"
           ]
         },
         {
@@ -191,7 +195,8 @@ export const profile = {
           "label": "Development",
           "title": "学んだ技術を一つのサイトに",
           "paragraphs": [
-            "WebではReactとViteでPortfolio.exeを制作し、GitHub Pagesに公開しました。コンポーネントと状態管理に加え、韓国語・英語・日本語、ライト・ダークモード、レスポンシブ表示、対話型ターミナルを組み合わせています。GitとGitHubで変更を管理しながら、機能の動作と訪問者の読みやすさ・移動のしやすさを共に考えました。学んだ技術を一つのサイトにつなげる経験になりました。"
+            "WebではReactとViteでPortfolio.exeを制作し、GitHub Pagesに公開しました。コンポーネントと状態管理に加え、韓国語・英語・日本語、ライト・ダークモード、レスポンシブ表示、対話型ターミナルを組み合わせています。GitとGitHubで変更を管理しながら、機能の動作と訪問者の読みやすさ・移動のしやすさを共に考えました。学んだ技術を一つのサイトにつなげる経験になりました。",
+            "NodeBirdでは、Node.jsの教材に沿ってExpressとSequelizeでSNSを実装しました。実習環境をMySQLからSQLiteに移行し、JWTを用いたREST APIとJestによる単体・統合テストを実習しました。Socket.IOのチャットを既存のSNSに統合し、従来の機能も確認しました。"
           ]
         },
         {
@@ -199,7 +204,8 @@ export const profile = {
           "label": "Next Step",
           "title": "次の学習と進路の探究",
           "paragraphs": [
-            "Python・Pandas学習をNumPyとデータ整形・分析プロジェクトにつなげたいと考えています。システム・Web・データの取り組みを通じて進路を具体化し、英語での業務経験と日本語力も国際的な技術環境で活用したいと思います。"
+            "現在はPythonとpandasを学び、データ分析のスキルを身につけています。今後はNumPyや実際のデータを活用した分析プロジェクトに取り組むとともに、ボードゲーム「カタン」から着想を得たWebベースの戦略ゲームを個人プロジェクトとして開発する予定です。",
+            "また、英語と日本語の能力を継続的に高め、日本のIT企業でのインターンシップに挑戦し、海外のソフトウェア開発環境を経験したいと考えています。"
           ]
         }
       ],
@@ -394,15 +400,18 @@ export const languageExperiences = [
     "translations": {
       "ko": {
         "title": "University of Guelph 영어 과정 수료",
-        "description": "캐나다 University of Guelph의 영어 어학 과정을 수료했습니다. 학위 과정과는 별개인 어학 경험입니다."
+        "description": "캐나다 University of Guelph의 영어 어학 과정을 수료했습니다.",
+        "period": "2026년 1월"
       },
       "en": {
         "title": "University of Guelph English program",
-        "description": "Completed an English language program at the University of Guelph in Canada (non-degree language study)."
+        "description": "I completed an English language program at the University of Guelph in Canada.",
+        "period": "January 2026"
       },
       "ja": {
         "title": "University of Guelph 英語プログラム修了",
-        "description": "カナダのUniversity of Guelphで英語研修プログラムを修了しました（学位課程ではありません）。"
+        "description": "カナダのグエルフ大学で英語研修プログラムを修了しました。",
+        "period": "2026年1月"
       }
     }
   }
